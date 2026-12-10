@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>InvoiceVision · Intelligent Invoice Processing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.4/dist/tesseract.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+
+  <link rel="stylesheet" href="/src/css/style.css">
+</head>
+<body>
+<!-- ============ AUTH ============ -->
+<div id="authScreen" class="auth-wrap">
+  <div class="auth-card">
+    <div class="brand-row">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v6h5"/><path d="m9.5 14 2 2 3.5-4"/></svg></div>
+      <div>
+        <div class="brand-name">InvoiceVision</div>
+        <div class="tiny">Intelligent invoice image processing</div>
+      </div>
+    </div>
+    <div class="card" id="authCard"></div>
+    <p class="tiny" style="text-align:center;margin-top:14px">
+      Runs entirely in your browser · data stays on this device
+    </p>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app" class="app hidden">
+  <aside id="sidebar" class="sidebar">
+    <div class="side-head">
+      <div class="logo" style="width:36px;height:36px;border-radius:10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v6h5"/><path d="m9.5 14 2 2 3.5-4"/></svg></div>
+      <div style="min-width:0">
+        <div class="brand-name" style="font-size:14px">InvoiceVision</div>
+        <div class="tiny">v2.0 · local engine</div>
+      </div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <div class="user-box"><div class="nm" id="sideName">—</div><div class="em" id="sideEmail">—</div></div>
+      <button class="nav-item" id="logoutBtn" style="color:#b91c1c">
+        <svg viewBox="0 0 24 24"><path d="M15 12H3m0 0 4-4m-4 4 4 4m5-11h5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5"/></svg>
+        Logout
+      </button>
+    </div>
+  </aside>
+  <div class="content">
+    <header class="topbar">
+      <button class="icon-btn" onclick="IV.toggleSidebar()" aria-label="Menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div>
+        <h1 id="pageTitle">Dashboard</h1>
+        <div class="sub" id="pageSub"></div>
+      </div>
+      <div class="top-actions">
+        <span class="pill" id="enginePill">◉ ready</span>
+        <button class="btn btn-ghost btn-sm" onclick="IV.go('upload')">+ Upload</button>
+      </div>
+    </header>
+    <main class="view" id="view"></main>
+  </div>
+</div>
+
+<div id="modalRoot"></div>
+<div class="toasts" id="toasts"></div>
+<script src="/src/js/app.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
