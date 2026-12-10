@@ -1,3 +1,4 @@
+
 # InvoiceVision
 
 InvoiceVision is an invoice image/PDF processing application. The frontend is the original HTML/CSS/JavaScript application reorganized into separate files and served by Vite. The backend is a Python FastAPI service.
@@ -14,10 +15,8 @@ Open the URL printed by Vite (normally http://127.0.0.1:5173/).
 
 Frontend files:
 - `index.html` — page markup.
-- `src/css/style.css` — the original embedded styles extracted into a stylesheet.
-- `src/js/app.js` — the original application JavaScript extracted without rewriting its logic.
-
-The original JavaScript uses shared global functions and inline event handlers, so it is intentionally kept together in `app.js` for this safe first-stage reorganization. Splitting those functions into independent ES modules would require a deeper refactor and regression testing; it has not been falsely represented as completed here.
+- `src/css/style.css` — styles.
+- `src/js/app.js` — application JavaScript.
 
 ## Backend
 
@@ -31,7 +30,7 @@ python -m pip install -r requirements.txt
 python run.py
 ```
 
-Backend: http://127.0.0.1:8000  
+Backend: http://127.0.0.1:8000
 API docs: http://127.0.0.1:8000/docs
 
 ## Current integration status
